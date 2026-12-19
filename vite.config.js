@@ -2,10 +2,14 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-// Resolve the repository name dynamically for GitHub Pages deployments.
-// GITHUB_REPOSITORY is "username/repo-name", base becomes "/repo-name/"
-// Locally without this env var, base defaults to '/' for proper relative paths
+// For GitHub Pages: base should be /vani-english-practice/
+// For local development: use ./ for relative paths
 const getBase = () => {
+  const repoName = 'vani-english-practice';
+  if (process.env.GITHUB_PAGES || process.env.VITE_DEPLOYMENT === 'github') {
+    return `/${repoName}/`;
+  }
+  // Check if GITHUB_REPOSITORY is set (GitHub Actions environment)
   if (process.env.GITHUB_REPOSITORY) {
     const parts = process.env.GITHUB_REPOSITORY.split('/');
     const repo = parts[1];
@@ -14,7 +18,8 @@ const getBase = () => {
       return `/${repo}/`;
     }
   }
-  return '/';
+  // Default to repository name for GitHub Pages
+  return `/${repoName}/`;
 };
 
 export default defineConfig({
