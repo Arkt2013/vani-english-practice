@@ -5,12 +5,14 @@ import LessonsTab from './components/LessonsTab.jsx';
 import AISettingsModal from './components/AISettingsModal.jsx';
 import Avatar from './components/Avatar.jsx';
 import TeluguHelperToggle from './components/TeluguHelperToggle.jsx';
+import ApiKeyPrompt from './components/ApiKeyPrompt.jsx';
 
 function App() {
   const [activeTab, setActiveTab] = useState('speak');
   const [showSettings, setShowSettings] = useState(false);
   const [teluguHelper, setTeluguHelper] = useState(true);
   const [placed, setPlaced] = useState(false);
+  const [showApiKeyPrompt, setShowApiKeyPrompt] = useState(false);
 
   // Show placement test for lessons tab initially
   const [showPlacementTest, setShowPlacementTest] = useState(false);
@@ -25,6 +27,11 @@ function App() {
     const savedCompleted = localStorage.getItem('vani.completed-lessons');
     if (savedCompleted) {
       setCompletedLessons(JSON.parse(savedCompleted));
+    }
+    // Check if API key prompt has been shown
+    const apiKeyPromptSeen = localStorage.getItem('vani.api-prompt-seen');
+    if (!apiKeyPromptSeen) {
+      setShowApiKeyPrompt(true);
     }
   }, []);
 
@@ -117,6 +124,11 @@ function App() {
       {/* AI Settings Modal */}
       {showSettings && (
         <AISettingsModal onClose={() => setShowSettings(false)} />
+      )}
+      
+      {/* API Key Prompt (shown on first visit) */}
+      {showApiKeyPrompt && (
+        <ApiKeyPrompt onClose={() => setShowApiKeyPrompt(false)} />
       )}
     </div>
   );

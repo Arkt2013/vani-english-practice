@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arkt2013.github.io/vani-english-practice/sitemap.xml

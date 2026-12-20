@@ -82,21 +82,20 @@ export default function SpeakTab({ teluguHelper }) {
     });
 
     try {
-      const response = await streamChat({
+      setState('speaking');
+      const fullResponse = await streamChat({
         messages: [{ role: 'system', content: systemPrompt }, ...conversationRef.current],
         temperature: 0.7,
         maxTokens: 200,
         onDelta: (delta) => {
           setCurrentText(prev => prev + delta);
         },
-        onDone: (fullResponse) => {
-          conversationRef.current.push({ role: 'assistant', content: fullResponse });
-          setCurrentText('');
-          setCaptions(prev => [...prev.slice(-9), fullResponse]);
-          setState('idle');
-          speak(fullResponse, voiceSettings);
-        }
       });
+      conversationRef.current.push({ role: 'assistant', content: fullResponse });
+      setCurrentText('');
+      setCaptions(prev => [...prev.slice(-9), fullResponse]);
+      setState('idle');
+      speak(fullResponse, voiceSettings);
     } catch (e) {
       console.error('AI error:', e);
       setState('idle');
