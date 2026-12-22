@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { X, AlertCircle, Check, Settings } from 'lucide-react';
-import { getApiConfig, PRESETS } from '../services/ai.js';
+import { getApiConfig, PRESETS, saveApiConfig } from '../services/ai.js';
 
 export default function ApiKeyPrompt({ onClose }) {
   const [baseUrl, setBaseUrl] = useState('');
@@ -30,7 +30,6 @@ export default function ApiKeyPrompt({ onClose }) {
   };
 
   const handleSave = () => {
-    const { saveApiConfig } = require('../services/ai.js');
     saveApiConfig({ baseUrl, model, apiKey });
     localStorage.setItem('vani.api-prompt-seen', 'true');
     onClose();
