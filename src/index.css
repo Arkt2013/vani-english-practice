@@ -5,6 +5,10 @@
 @source "./src";
 
 @theme {
+  /* Fonts */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-telugu: "Noto Sans Telugu", "Inter", ui-sans-serif, system-ui, sans-serif;
+  
   /* Border radius scale */
   --radius-xs: 0.125rem;
   --radius-sm: 0.25rem;
@@ -141,7 +145,7 @@ html {
   --tw-backdrop-blur: blur(var(--blur-sm, 4px));
 }
 
-/* --- Animation utilities (required for JIT detection) --- */
+/* Animation utilities (required for JIT detection) */
 @keyframes pulse {
   0%, to { opacity: 1; }
   50% { opacity: 0.5; }
@@ -152,9 +156,15 @@ html {
   to   { opacity: 1; }
 }
 
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
 /* Utility classes for animations used in codebase */
 .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
 .animate-fade-in { animation: fade-in 0.2s ease-out forwards; }
+.animate-float { animation: float 1.5s ease-in-out infinite; }
 
 /* Spacing utilities that JIT sometimes misses */
 .h-full { height: 100%; }
