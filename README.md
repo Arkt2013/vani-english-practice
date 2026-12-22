@@ -97,6 +97,17 @@ VITE_FREELLMAPI_MODEL=auto:fast
 VITE_FREELLMAPI_API_KEY=your-key-here
 ```
 
+## Chrome Phishing Warning
+
+If Chrome shows a "Deceptive site ahead" or phishing warning:
+
+1. **This is a known issue with GitHub Pages** — New GitHub Pages sites are often flagged initially
+2. **The site is still safe** — All resources load over HTTPS, no malicious code
+3. **To resolve**:
+   - Click "Details" → "Proceed to [site]" to continue
+   - Alternatively, verify the site in [Google Search Console](https://search.google.com/search-console) and submit for Safe Browsing review
+   - The warning typically clears after the site gains reputation
+
 ## License
 
 MIT — Free for personal and commercial use

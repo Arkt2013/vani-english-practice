@@ -1,0 +1,27 @@
+{
+  "name": "Vāṇī - English Practice for Telugu Speakers",
+  "short_name": "Vāṇī",
+  "description": "A free, friendly way for Telugu speakers to practice speaking English with an AI avatar.",
+  "start_url": "/vani-english-practice/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#6366f1",
+  "language": "en",
+  "icons": [
+    {
+      "src": "/vani-english-practice/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/vani-english-practice/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/vani-english-practice/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
