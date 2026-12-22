@@ -5,9 +5,6 @@
 @source "./src";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-telugu: "Noto Sans Telugu", "Inter", ui-sans-serif, system-ui, sans-serif;
-  
   /* Border radius scale */
   --radius-xs: 0.125rem;
   --radius-sm: 0.25rem;
@@ -17,6 +14,10 @@
   --radius-2xl: 1rem;
   --radius-3xl: 1.5rem;
   --radius-full: 9999px;
+  
+  /* Shadows */
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -12px rgba(0, 0, 0, 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   
   /* Slate color palette - required for bg-slate-*, text-slate-*, etc. */
   --color-slate-50:  oklch(0.97 0.014 285);
@@ -30,32 +31,30 @@
   --color-slate-800: oklch(0.24 0.09 285);
   --color-slate-900: oklch(0.17 0.06 285);
   
-  --color-brand-500: oklch(0.62 0.17 285);
-  --color-indie-500: oklch(0.62 0.17 285);
+  --color-white: #ffffff;
+  --color-white-80: rgba(255, 255, 255, 0.8);
+  
+  /* Indigo color (CORRECTED spelling - was "indie" typo) */
+  --color-indigo-500: oklch(0.62 0.17 285);
+  --color-indigo-600: oklch(0.54 0.2 285);
+  
+  /* Emerald colors */
   --color-emerald-500: oklch(0.74 0.17 150);
+  --color-emerald-600: oklch(0.68 0.18 150);
+  --color-emerald-600: oklch(0.68 0.18 150);
+  --color-emerald-800: oklch(0.41 0.15 150);
+  
+  /* Amber colors */
   --color-amber-500: oklch(0.74 0.17 70);
+  --color-amber-600: oklch(0.63 0.15 65);
+  --color-amber-700: oklch(0.52 0.13 60);
   
-  /* Custom brand colors */
-  --color-brand-50:  oklch(0.97 0.014 285);
-  --color-brand-100: oklch(0.94 0.028 285);
-  --color-brand-200: oklch(0.89 0.05 285);
-  --color-brand-300: oklch(0.81 0.08 285);
-  --color-brand-400: oklch(0.71 0.13 285);
-  --color-brand-500: oklch(0.62 0.17 285);
-  --color-brand-600: oklch(0.54 0.2 285);
-  --color-brand-700: oklch(0.46 0.19 285);
-  --color-brand-800: oklch(0.38 0.15 285);
-  --color-brand-900: oklch(0.31 0.11 285);
+  /* Green colors */
+  --color-green-500: oklch(0.74 0.17 150);
+  --color-green-700: oklch(0.41 0.15 150);
   
-  /* Warm color palette */
-  --color-warm-50:  oklch(0.98 0.02 85);
-  --color-warm-100: oklch(0.96 0.04 85);
-  --color-warm-200: oklch(0.92 0.07 85);
-  --color-warm-300: oklch(0.87 0.11 80);
-  --color-warm-400: oklch(0.8 0.15 75);
-  --color-warm-500: oklch(0.74 0.17 70);
-  --color-warm-600: oklch(0.63 0.15 65);
-  --color-warm-700: oklch(0.52 0.13 60);
+  /* Blur scale */
+  --blur-sm: 4px;
 }
 
 html {
@@ -129,8 +128,35 @@ html {
 /* Fade-in animation for modals */
 @keyframes fade-in {
   from { opacity: 0; }
-  to { opacity: 1; }
+  to   { opacity: 1; }
 }
-.animate-fade-in {
-  animation: fade-in 0.2s ease-out forwards;
+
+@keyframes pulse {
+  0%, to { opacity: 1; }
+  50% { opacity: 0.5; }
 }
+
+/* Custom backdrop-blur for white/80 */
+.backdrop-blur-sm {
+  --tw-backdrop-blur: blur(var(--blur-sm, 4px));
+}
+
+/* --- Animation utilities (required for JIT detection) --- */
+@keyframes pulse {
+  0%, to { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Utility classes for animations used in codebase */
+.animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+.animate-fade-in { animation: fade-in 0.2s ease-out forwards; }
+
+/* Spacing utilities that JIT sometimes misses */
+.h-full { height: 100%; }
+.mt-4 { margin-top: 1rem; }
+.mb-4 { margin-bottom: 1rem; }
